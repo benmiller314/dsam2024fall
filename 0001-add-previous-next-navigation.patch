@@ -1,0 +1,112 @@
+From 1c740ffc82650cc2e2d1e179d7e0aad2735ff8cd Mon Sep 17 00:00:00 2001
+From: benmiller314 <benmiller314@gmail.com>
+Date: Fri, 17 Jan 2025 11:11:22 -0500
+Subject: [PATCH] add previous-next navigation
+
+---
+ _includes/nav_bottom.html | 46 +++++++++++++++++++--------------------
+ _layouts/default.html     |  1 +
+ assets/css/screen.css     | 12 ++++++++++
+ 3 files changed, 35 insertions(+), 24 deletions(-)
+
+diff --git a/_includes/nav_bottom.html b/_includes/nav_bottom.html
+index d53411e..89fbb37 100755
+--- a/_includes/nav_bottom.html
++++ b/_includes/nav_bottom.html
+@@ -1,36 +1,34 @@
+ <section class="w-100">
+ <a class="sr-only sr-only-focusable" href="#content">Back to main content</a>
+ 
++<nav class="navbar navbar-expand-lg navbar-dark">
++  <ul id="lesson-nav">
++    <li class="nav-item nav-link"><a id="prevlink-a" href="#"  class="hidden">Previous Lesson</a></li>
++    <li class="nav-item nav-link"><a id="nextlink-a" href="#"  class="hidden">Next Lesson</a>
++  </ul>
++</nav>
++</section>
++
++
+ <script type="text/javascript">
+-  if(page.url.includes("plans")) {
+-    var today = page.url.substr(-2, 2);
++  var page = window.location.href;
++  if(page.includes("plans")) {
++    var today = page.substr(-2, 2);
+         today = parseInt(today);
+     var prev = today-1;
+     var next = today+1;
+ 
+-    if (prev < 0) {
+-      var prevlink = null;
+-
+-    } else {
+-      var prevlink = "lesson-" +
+-                 (prev < 10 ? "0" + prev : prev);
++    if (prev >= 1) {
++      var prevlink_a = document.getElementById("prevlink-a");
++      prevlink_a.href = "week-" + (prev < 10 ? "0" + prev : prev);
++      prevlink_a.classList.replace("hidden", "visible");
+     }
+-    if (next > 25) {
+-      var nextlink = null;
+-    } else {
+-      var nextlink = "lesson-" +
+-                 (next < 10 ? "0" + next : next);
+-    }
+-
+ 
++    if (next <= 16) {
++      var nextlink_a = document.getElementById("nextlink-a");
++      nextlink_a.href = "week-" + (next < 10 ? "0" + next : next);
++      nextlink_a.classList.replace("hidden", "visible");
++    }
+   }
+-</script>
+-
+ 
+-<nav class="navbar navbar-expand-lg navbar-dark">
+-  <ul id="lesson-nav">
+-    <li><a id="prevlink-a" href="#"  class="hidden">Previous Lesson</a></li>
+-    <li><a id="nextlink-a" href="#"  class="hidden">Next Lesson</a>
+-  </ul>
+-</nav>
+-</section>
++</script>
+diff --git a/_layouts/default.html b/_layouts/default.html
+index d9164aa..01cf36d 100755
+--- a/_layouts/default.html
++++ b/_layouts/default.html
+@@ -23,6 +23,7 @@
+ </div> <!-- /#fg -->
+ </div> <!-- /#bg -->
+ <footer>
++  {% include nav_bottom.html %}
+   {% include credits_and_license.html %}
+ </footer>
+ 
+diff --git a/assets/css/screen.css b/assets/css/screen.css
+index 9e8eda6..80189e7 100755
+--- a/assets/css/screen.css
++++ b/assets/css/screen.css
+@@ -41,6 +41,18 @@ a {
+ 	text-decoration: underline;
+ }
+ 
++/* Bottom menu for next / previous lesson navigation */
++ul#lesson-nav {
++    width: 100%;
++    list-style-type: none;
++    display: flex;
++    justify-content: space-between;
++}
++
++ul#lesson-nav a {
++    color: aliceblue;
++}
++
+ /* Front page styling */
+ body.front div#background {
+     background-image: url(/../img/course-title.png);
+-- 
+2.39.5 (Apple Git-154)
+
